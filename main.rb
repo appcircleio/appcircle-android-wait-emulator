@@ -101,14 +101,16 @@ def install_apk()
   end
 end
 
-emulator_name = get_env_variable('AC_TEST_DEVICE') || 'Pixel_3a'
-wait_period = get_env_variable('AC_TEST_ADB_WAIT_SECONDS') || '300'
-arguments = get_env_variable('AC_TEST_ADB_ARGUMENTS')
+if __FILE__ == $PROGRAM_NAME
+  emulator_name = get_env_variable('AC_TEST_DEVICE') || 'Pixel_3a'
+  wait_period = get_env_variable('AC_TEST_ADB_WAIT_SECONDS') || '300'
+  arguments = get_env_variable('AC_TEST_ADB_ARGUMENTS')
 
-status = start_and_wait_for_emulator(emulator_name, arguments, wait_period.to_i)
-if status == true
-  puts "[I] Running emulators #{list_devices}"
-  install_apk()
-else
-  exit(1)
+  status = start_and_wait_for_emulator(emulator_name, arguments, wait_period.to_i)
+  if status == true
+    puts "[I] Running emulators #{list_devices}"
+    install_apk()
+  else
+    exit(1)
+  end
 end
